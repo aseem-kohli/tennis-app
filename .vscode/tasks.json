@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Tennis: MCP server",
+      "type": "shell",
+      "command": "uv sync && uv run python server.py",
+      "options": {
+        "cwd": "${workspaceFolder}/src/tennis-booking-mcp"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "tennis",
+        "pattern": {
+          "regexp": "^__never_matches__$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Uvicorn running on"
+        }
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "group": "tennis",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Tennis: agent",
+      "type": "shell",
+      "command": "uv sync -q && source .venv/bin/activate && OTEL_SDK_DISABLED=true azd ai agent run tennis-agent",
+      "options": {
+        "cwd": "${workspaceFolder}/src/tennis-agent"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "tennis",
+        "pattern": {
+          "regexp": "^__never_matches__$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "AgentServerHost started"
+        }
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "group": "tennis",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Tennis: start all",
+      "dependsOn": [
+        "Tennis: MCP server",
+        "Tennis: agent"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}
